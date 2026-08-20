@@ -1,0 +1,10 @@
+#!/bin/sh
+
+PREFIX="@PREFIX@"
+PLIST="${PREFIX}/Library/LaunchDaemons/com.gymaxim.cydelete.helper.plist"
+
+if [ -f "$PLIST" ] && command -v launchctl >/dev/null 2>&1; then
+	launchctl bootout system "$PLIST" >/dev/null 2>&1 || launchctl unload "$PLIST" >/dev/null 2>&1 || true
+fi
+
+exit 0

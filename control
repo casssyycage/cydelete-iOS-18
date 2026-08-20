@@ -1,0 +1,11 @@
+Package: com.gymaxim.cydelete
+Name: CyDelete
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Version: 2.0.0
+Architecture: iphoneos-arm
+Description: Delete jailbreak apps from the Home Screen on iOS 15–18, like App Store apps. Apple system apps can be hidden.
+Maintainer: gymaxim
+Author: gymaxim, Tony Ciroussel, Ryan Burke, Dustin L. Howett
+Section: Tweaks
+Conflicts: com.tonyciroussel.cydelete9, com.level3tjg.cydelete12
+Provides: com.tonyciroussel.cydelete9

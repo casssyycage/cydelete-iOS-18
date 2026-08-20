@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+PREFIX="@PREFIX@"
+PLIST="${PREFIX}/Library/LaunchDaemons/com.gymaxim.cydelete.helper.plist"
+HELPER="${PREFIX}/usr/libexec/cydelete/cydeletehelper"
+
+mkdir -p /var/mobile/Library/CyDelete
+chown mobile:mobile /var/mobile/Library/CyDelete 2>/dev/null || true
+chmod 755 /var/mobile/Library/CyDelete 2>/dev/null || true
+
+if [ -f "$HELPER" ]; then
+	chown root:wheel "$HELPER" 2>/dev/null || true
+	chmod 4755 "$HELPER" 2>/dev/null || true
+fi
+
+if [ -f "$PLIST" ]; then
+	chown root:wheel "$PLIST" 2>/dev/null || true
+	chmod 644 "$PLIST" 2>/dev/null || true
+	if command -v launchctl >/dev/null 2>&1; then
+		launchctl bootout system "$PLIST" >/dev/null 2>&1 || launchctl unload "$PLIST" >/dev/null 2>&1 || true
+		launchctl bootstrap system "$PLIST" >/dev/null 2>&1 || launchctl load "$PLIST" >/dev/null 2>&1 || true
+	fi
+fi
+
+exit 0

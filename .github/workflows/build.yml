@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.scheme }})
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scheme: rootless
+            make_args: THEOS_PACKAGE_SCHEME=rootless
+          - scheme: rootful
+            make_args: ""
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install build tools
+        run: |
+          brew install make ldid
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+
+      - name: Install Theos
+        run: |
+          git clone --depth=1 --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Make maintainer scripts executable
+        run: chmod +x layout/DEBIAN/postinst layout/DEBIAN/prerm
+
+      - name: Build package
+        run: make clean package FINALPACKAGE=1 ${{ matrix.make_args }}
+
+      - name: List packages
+        run: ls -lah packages
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyDelete-iOS15-18-${{ matrix.scheme }}
+          path: packages/*.deb
+          if-no-files-found: error

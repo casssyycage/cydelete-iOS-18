@@ -1,0 +1,7 @@
+.theos/
+obj/
+packages/
+*.deb
+.DS_Store
+*.swp
+cydelete-src/

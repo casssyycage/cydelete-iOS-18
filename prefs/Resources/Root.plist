@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>General</string>
+			<key>footerText</key>
+			<string>iOS 15–18: jailbreak apps are uninstalled with dpkg. Apple system apps can only be hidden because of the signed system volume.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.gymaxim.cydelete</string>
+			<key>key</key>
+			<string>isEnabled</string>
+			<key>label</key>
+			<string>Enabled</string>
+			<key>PostNotification</key>
+			<string>com.gymaxim.cydelete/reloadSettings</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Protected applications</string>
+			<key>footerText</key>
+			<string>Deleting a package manager will leave you without a graphical installer. Protecting jailbreak apps is strongly recommended.</string>
+		</dict>
+		<dict>
+			<key>cellClass</key>
+			<string>SRSwitchTableCell</string>
+			<key>icon</key>
+			<string>Cydia.png</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.gymaxim.cydelete</string>
+			<key>key</key>
+			<string>ProtectCydia</string>
+			<key>label</key>
+			<string>Package managers</string>
+			<key>PostNotification</key>
+			<string>com.gymaxim.cydelete/reloadSettings</string>
+		</dict>
+		<dict>
+			<key>cellClass</key>
+			<string>SRSwitchTableCell</string>
+			<key>icon</key>
+			<string>Pangu.png</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.gymaxim.cydelete</string>
+			<key>key</key>
+			<string>ProtectPangu</string>
+			<key>label</key>
+			<string>Jailbreak apps</string>
+			<key>PostNotification</key>
+			<string>com.gymaxim.cydelete/reloadSettings</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Apple's applications</string>
+			<key>footerText</key>
+			<string>Allowing Apple's application to be hidden simply</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.gymaxim.cydelete</string>
+			<key>key</key>
+			<string>isAppleModificationEnabled</string>
+			<key>label</key>
+			<string>Allow hidding Apple's apps</string>
+			<key>PostNotification</key>
+			<string>com.gymaxim.cydelete/reloadSettings</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>CyDeleteUnHideController</string>
+			<key>label</key>
+			<string>Manage applications</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>applylButtonTapped</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Apply</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>
+CyDelete for iOS 15–18
+Original CyDelete (c) 2009–2011 Dustin L. Howett
+CyDelete8 (c) 2014 Ryan Burke
+CyDelete9 (c) 2014 Tony Ciroussel</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>viewSource</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>icon</key>
+			<string>Github.png</string>
+			<key>label</key>
+			<string>View source code</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>icon</key>
+			<string>Translation.png</string>
+			<key>detail</key>
+			<string>CyDeleteTranslationController</string>
+			<key>label</key>
+			<string>Translations</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>CyDelete</string>
+</dict>
+</plist>
