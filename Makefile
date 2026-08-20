@@ -1,7 +1,8 @@
 TARGET := iphone:clang:latest:15.0
 ARCHS := arm64 arm64e
 INSTALL_TARGET_PROCESSES := SpringBoard Preferences
-export TARGET ARCHS
+GO_EASY_ON_ME := 1
+export TARGET ARCHS GO_EASY_ON_ME
 
 include $(THEOS)/makefiles/common.mk
 

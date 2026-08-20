@@ -2,7 +2,7 @@ include $(THEOS)/makefiles/common.mk
 
 TOOL_NAME = cydeletehelper
 cydeletehelper_FILES = main.m
-cydeletehelper_CFLAGS = -fobjc-arc
+cydeletehelper_CFLAGS = -fobjc-arc -Wno-unused-parameter
 cydeletehelper_FRAMEWORKS = Foundation
 cydeletehelper_INSTALL_PATH = /usr/libexec/cydelete
 cydeletehelper_CODESIGN_FLAGS = -Sentitlements.plist

@@ -202,7 +202,7 @@ static void CDEnqueue(NSDictionary *job) {
 
 - (NSArray *)specifiers {
 	if (!_specifiers)
-		_specifiers = [self localizedSpecifiersWithSpecifiers:[self loadSpecifiersFromPlistName:@"Root" target:self]];
+		_specifiers = [[self localizedSpecifiersWithSpecifiers:[self loadSpecifiersFromPlistName:@"Root" target:self]] mutableCopy];
 	return _specifiers;
 }
 
