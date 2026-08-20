@@ -55,6 +55,8 @@ extern char **environ;
 - (BOOL)isIconVisible:(SBIcon *)icon;
 - (void)removeIcon:(SBIcon *)icon;
 - (void)removeIconForIdentifier:(NSString *)identifier;
+- (SBIcon *)applicationIconForBundleIdentifier:(NSString *)identifier;
+- (SBIcon *)leafIconForIdentifier:(NSString *)identifier;
 - (void)layout;
 - (void)saveIconStateIfNeeded;
 @end
@@ -67,6 +69,7 @@ extern char **environ;
 - (void)uninstallIcon:(SBIcon *)icon animate:(BOOL)animate completion:(void (^)(void))completion;
 - (void)iconCloseBoxTapped:(SBIconView *)iconView;
 - (void)removeIcon:(SBIcon *)icon;
+- (SBIcon *)iconForIdentifier:(NSString *)identifier;
 - (void)compactAndLayoutAllLists;
 - (void)noteIconStateChangedExternally;
 - (SBHIconModel *)iconModel;

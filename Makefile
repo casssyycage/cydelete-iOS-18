@@ -7,7 +7,7 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = CyDelete
 CyDelete_FILES = Tweak.x
-CyDelete_CFLAGS = -fobjc-arc -Wno-unused-variable -Wno-deprecated-declarations
+CyDelete_CFLAGS = -fobjc-arc -Wno-unused-variable -Wno-deprecated-declarations -Wno-objc-method-access
 CyDelete_FRAMEWORKS = Foundation UIKit CoreGraphics
 
 include $(THEOS_MAKE_PATH)/tweak.mk
