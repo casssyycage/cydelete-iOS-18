@@ -1,6 +1,10 @@
 #!/bin/sh
 
-PREFIX="@PREFIX@"
+PREFIX=""
+if [ -f /var/jb/Library/LaunchDaemons/com.gymaxim.cydelete.helper.plist ]; then
+	PREFIX="/var/jb"
+fi
+
 PLIST="${PREFIX}/Library/LaunchDaemons/com.gymaxim.cydelete.helper.plist"
 
 if [ -f "$PLIST" ] && command -v launchctl >/dev/null 2>&1; then

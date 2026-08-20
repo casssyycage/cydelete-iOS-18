@@ -6,7 +6,7 @@
 	<string>com.gymaxim.cydelete.helper</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>@PREFIX@/usr/libexec/cydelete/cydeletehelper</string>
+		<string>/usr/libexec/cydelete/cydeletehelper</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>

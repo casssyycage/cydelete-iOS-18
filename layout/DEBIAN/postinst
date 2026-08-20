@@ -1,7 +1,10 @@
 #!/bin/sh
-set -e
 
-PREFIX="@PREFIX@"
+PREFIX=""
+if [ -x /var/jb/usr/libexec/cydelete/cydeletehelper ]; then
+	PREFIX="/var/jb"
+fi
+
 PLIST="${PREFIX}/Library/LaunchDaemons/com.gymaxim.cydelete.helper.plist"
 HELPER="${PREFIX}/usr/libexec/cydelete/cydeletehelper"
 
@@ -15,6 +18,15 @@ if [ -f "$HELPER" ]; then
 fi
 
 if [ -f "$PLIST" ]; then
+	if [ -n "$PREFIX" ]; then
+		TMP="${PLIST}.tmp"
+		sed "s|/usr/libexec/cydelete/cydeletehelper|${PREFIX}/usr/libexec/cydelete/cydeletehelper|g" "$PLIST" > "$TMP" 2>/dev/null || true
+		if [ -s "$TMP" ]; then
+			mv "$TMP" "$PLIST"
+		else
+			rm -f "$TMP"
+		fi
+	fi
 	chown root:wheel "$PLIST" 2>/dev/null || true
 	chmod 644 "$PLIST" 2>/dev/null || true
 	if command -v launchctl >/dev/null 2>&1; then

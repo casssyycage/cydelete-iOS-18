@@ -10,7 +10,7 @@
 			<key>label</key>
 			<string>General</string>
 			<key>footerText</key>
-			<string>iOS 15–18: jailbreak apps are uninstalled with dpkg. Apple system apps can only be hidden because of the signed system volume.</string>
+			<string>iOS 15-18: jailbreak apps are uninstalled with dpkg. Apple system apps can only be hidden because of the signed system volume.</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -113,7 +113,7 @@
 			<string>PSGroupCell</string>
 			<key>footerText</key>
 			<string>
-CyDelete for iOS 15–18
+CyDelete for iOS 15-18
 Original CyDelete (c) 2009–2011 Dustin L. Howett
 CyDelete8 (c) 2014 Ryan Burke
 CyDelete9 (c) 2014 Tony Ciroussel</string>
